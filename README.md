@@ -28,4 +28,5 @@ I build web applications and am currently focused on the MERN stack, Java, data 
 
 ## Connect
 
+- LinkedIn: [Shantanu Dwivedi](https://www.linkedin.com/in/shantanu-dwivedi-59b6721b7/)
 - GitHub: [@shantanudwivedi1](https://github.com/shantanudwivedi1)
