@@ -1,16 +1,31 @@
-## Hi there 👋
+# Hi, I'm Shantanu Dwivedi 👋
 
-<!--
-**shantanudwivedi1/shantanudwivedi1** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+MCA student at KIET Group of Institutions, preparing for software development placements in 2027.
 
-Here are some ideas to get you started:
+I build web applications and am currently focused on the MERN stack, Java, data structures and algorithms, and problem solving.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Tech I Work With
+
+- **Frontend:** HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, React
+- **Backend:** Node.js, Express, REST APIs
+- **Database:** MongoDB
+- **Programming:** Java, OOP, Data Structures & Algorithms
+- **Tools:** Git, GitHub, VS Code, Axios
+
+## Featured Projects
+
+- **[SprintFlow](https://github.com/shantanudwivedi1/SprintFlow)** — MERN-stack project management application with authentication and backend APIs.
+- **[MyAcharya](https://github.com/shantanudwivedi1/MyAcharya)** — Responsive multi-page home-tuition website built with HTML, CSS, and JavaScript. [Live demo](https://shantanudwivedi1.github.io/MyAcharya/)
+- **[ExamSathi](https://github.com/shantanudwivedi1/ExamSathi)** — Educational website for organized, exam-focused study material. [Live demo](https://shantanudwivedi1.github.io/ExamSathi/)
+- **[Weather Dashboard](https://github.com/shantanudwivedi1/WeatherDashboard)** — Weather application using the OpenWeatherMap API. [Live demo](https://weathernowsd.netlify.app/)
+- **[Portfolio](https://github.com/shantanudwivedi1/My_Portfolio)** — Personal portfolio website built with HTML, CSS, and JavaScript. [Live demo](https://shantanudwivedi1.github.io/My_Portfolio/)
+
+## Current Focus
+
+- Building full-stack MERN applications
+- Strengthening Java, OOP, and DSA fundamentals
+- Creating practical projects that solve real-world problems
+
+## Connect
+
+- GitHub: [@shantanudwivedi1](https://github.com/shantanudwivedi1)
