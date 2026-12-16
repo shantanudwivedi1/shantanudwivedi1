@@ -11,9 +11,9 @@ I build web applications and am currently focused on the MERN stack, Java, data 
 - **Database:** MongoDB
 - **Programming:** Java, OOP, Data Structures & Algorithms
 - **Tools:** Git, GitHub, VS Code, Axios
-
 ## Featured Projects
 
+- **[ConnectX](https://github.com/shantanudwivedi1/ConnectX)** — Real-time WebRTC video conferencing platform built with React, Node.js, Socket.IO & MongoDB — featuring waiting rooms, host controls, live chat & WebM recording.
 - **[SprintFlow](https://github.com/shantanudwivedi1/SprintFlow)** — MERN-stack project management application with authentication and backend APIs.
 - **[MyAcharya](https://github.com/shantanudwivedi1/MyAcharya)** — Responsive multi-page home-tuition website built with HTML, CSS, and JavaScript. [Live demo](https://shantanudwivedi1.github.io/MyAcharya/)
 - **[ExamSathi](https://github.com/shantanudwivedi1/ExamSathi)** — Educational website for organized, exam-focused study material. [Live demo](https://shantanudwivedi1.github.io/ExamSathi/)
