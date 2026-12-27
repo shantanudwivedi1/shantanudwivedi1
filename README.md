@@ -1,59 +1,50 @@
-<div align="center">
+[![Shantanu Dwivedi • Full-stack software developer](assets/hero.svg)](https://shantanudwivedi.dev)
 
-# Hi, I'm Shantanu Dwivedi 👋
+[**Portfolio ↗**](https://shantanudwivedi.dev) · [**LinkedIn ↗**](https://www.linkedin.com/in/shantanu-dwivedi-59b6721b7/)
 
-### Full-Stack Developer · AI Applications · Java & DSA
+I build web applications that connect browser interfaces to Python and Node.js services. My recent projects explore two questions.
 
-MCA Candidate (2027) · KIET Group of Institutions, Ghaziabad
+## Selected work
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shantanu-dwivedi-59b6721b7/) [![Portfolio](https://img.shields.io/badge/Portfolio-View-20232A?style=for-the-badge&logo=github&logoColor=white)](https://shantanudwivedi1.github.io/My_Portfolio/)
+[![SatQueryAI • Satellite image analysis • View case study](assets/satqueryai.svg)](https://shantanudwivedi.dev/work/satqueryai)
 
-**Open to Software Development, Full-Stack and AI Application Internships / Entry-Level Roles**
+**What changed between two satellite images?** SatQueryAI highlights changed pixels and lets you ask questions about a single image in plain English.
 
-</div>
+[Source code](https://github.com/shantanudwivedi1/SatQueryAI) · [Case study](https://shantanudwivedi.dev/work/satqueryai)
 
----
+<details>
+<summary>How SatQueryAI chooses an analysis method</summary>
 
-## About me
+The React and TypeScript interface sends images and questions to a Python API built with FastAPI. For a single optical image, Qwen3-VL-2B Thinking runs locally through Ollama in zero-shot mode. For paired optical images, change vector analysis measures how much each pixel changed, and Otsu’s method sets a threshold for the change mask. Optical and radar (SAR) pairs follow a separate analysis path.
 
-I'm a final-year MCA student with hands-on experience as a Web Development Intern at **Comity Technologies**. I build responsive applications, REST APIs and real-time features, and enjoy exploring how AI can solve practical problems. My background in mathematics and statistics complements my interest in software engineering and data-driven applications.
+</details>
 
-## Tech stack
+[![ConnectX • Real-time video meetings • View case study](assets/connectx.svg)](https://shantanudwivedi.dev/work/connectx)
 
-| Frontend | Backend & APIs | Databases & Programming |
-| :--- | :--- | :--- |
-| ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) | ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white) | ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white) |
-| HTML5 · CSS3 · Tailwind · Bootstrap | FastAPI · REST · Socket.IO · WebRTC | Java · OOP · DSA · Python · SQLite |
+**Who gets into a video call, and how do they connect?** ConnectX lets hosts admit people from a waiting room. Participants can share a screen and chat during the call.
 
-**Tools:** Git · GitHub · VS Code · Vite · Axios · Ollama
+[Source code](https://github.com/shantanudwivedi1/ConnectX) · [Case study](https://shantanudwivedi.dev/work/connectx)
 
-## Featured projects
+<details>
+<summary>How ConnectX handles a meeting</summary>
 
-| Project | What it does | Stack |
-| :--- | :--- | :--- |
-| 🎥 **[ConnectX](https://github.com/shantanudwivedi1/ConnectX)** | Real-time video conferencing with screen sharing, live chat, waiting rooms, host controls and recording. | React · Node.js · Express · Socket.IO · WebRTC · MongoDB |
-| 🛰️ **[SatQueryAI](https://github.com/shantanudwivedi1/SatQueryAI)** | Satellite imagery assistant with image captioning, visual Q&A, bi-temporal change detection, model routing and visual evidence. | React · TypeScript · Python · FastAPI · local Qwen3-VL · CVA–Otsu |
-| 📋 **[SprintFlow](https://github.com/shantanudwivedi1/SprintFlow)** | MERN project management platform with authentication and backend APIs. | React · Node.js · Express · MongoDB |
+Socket.IO carries signaling messages between browsers and keeps the React interface in sync with the room. WebRTC carries audio and video directly between participants. Node.js and Express handle the API, with MongoDB for user and meeting records.
 
-### More builds
+</details>
 
-- **[MyAcharya](https://github.com/shantanudwivedi1/MyAcharya)** — Responsive home-tuition website · [Live demo](https://shantanudwivedi1.github.io/MyAcharya/)
-- **[ExamSathi](https://github.com/shantanudwivedi1/ExamSathi)** — Educational website for exam-focused study material · [Live demo](https://shantanudwivedi1.github.io/ExamSathi/)
-- **[Weather Dashboard](https://github.com/shantanudwivedi1/WeatherDashboard)** — Weather application using OpenWeatherMap · [Live demo](https://weathernowsd.netlify.app/)
-- **[Portfolio](https://github.com/shantanudwivedi1/My_Portfolio)** — Personal portfolio website · [Live demo](https://shantanudwivedi1.github.io/My_Portfolio/)
+## Background
 
-## Current focus
+- **Web Development Intern** at Comity Technologies · June–July 2026
+- **MCA** at KIET Group of Institutions · Expected 2027
+- **B.Sc.** in Mathematics and Statistics
 
-- Building reliable full-stack applications and APIs
-- Strengthening Java, OOP and data structures & algorithms
-- Exploring local vision-language models and practical AI integration
+<details>
+<summary>Languages, frameworks and tools</summary>
 
----
+- **Core** &nbsp; `Java` `OOP` `Data structures and algorithms`
+- **Frontend** &nbsp; `React` `Next.js` `TypeScript` `JavaScript` `Tailwind CSS`
+- **Backend** &nbsp; `Node.js` `Express` `Python` `FastAPI` `REST`
+- **Data** &nbsp; `MongoDB` `MySQL` `SQLite`
+- **Tools** &nbsp; `Git` `GitHub` `Vercel` `Ollama`
 
-<div align="center">
-
-**Let's connect and build something meaningful.**
-
-[LinkedIn](https://www.linkedin.com/in/shantanu-dwivedi-59b6721b7/) · [GitHub](https://github.com/shantanudwivedi1) · [Portfolio](https://shantanudwivedi1.github.io/My_Portfolio/)
-
-</div>
+</details>
