@@ -1,50 +1,7 @@
-[![Shantanu Dwivedi • Full-stack software developer](assets/hero.svg)](https://shantanudwivedi.dev)
+<p><a href="https://shantanudwivedi.dev"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="assets/intro-mobile-static.svg"><source media="(max-width: 700px)" srcset="assets/intro-mobile.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/intro-static.svg"><img src="assets/intro.svg" width="100%" alt="Shantanu Dwivedi · Software Developer. I’m pursuing an MCA at KIET (2027). I build full-stack apps and AI-powered tools. Visit shantanudwivedi.dev"></picture></a></p>
 
-[**Portfolio ↗**](https://shantanudwivedi.dev) · [**LinkedIn ↗**](https://www.linkedin.com/in/shantanu-dwivedi-59b6721b7/)
+<p><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="assets/skills-mobile-static.svg"><source media="(max-width: 700px)" srcset="assets/skills-mobile.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/skills-static.svg"><img src="assets/skills.svg" width="100%" alt="Languages &amp; fundamentals — Java Python JavaScript TypeScript SQL, OOP · Data structures · Algorithms • Frontend — HTML5 CSS3 React Next.js Tailwind Vite, React Router · shadcn/ui · Axios • Animation &amp; 3D — Motion GSAP Three.js, React Three Fiber · Drei • Data &amp; storage — MongoDB MySQL SQLite, MongoDB Atlas · Mongoose • Backend &amp; real-time APIs — Node.js Express FastAPI REST Socket.IO WebRTC, JWT · bcrypt · Helmet · Uvicorn · HTTPX • AI &amp; satellite imagery — Qwen3-VL Ollama NumPy Rasterio, Optical and SAR imagery · CVA + Otsu • Testing &amp; quality — pytest Playwright ESLint Ruff Prettier Zod, axe-core · Oxlint • Tools &amp; deployment — Git GitHub Vercel Render Resend uv, Version control · Hosting · Email APIs"></picture></p>
 
-I build web applications that connect browser interfaces to Python and Node.js services. My recent projects explore two questions.
+<p><a href="https://github.com/shantanudwivedi1?tab=overview"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/calendar-static.svg"><img src="assets/calendar.svg" width="100%" alt="Public GitHub contribution snapshot, 6 Sep – 26 Dec 2026. Weekly contributions: 0, 3, 0, 0, 0, 0, 0, 3, 3, 0, 0, 9, 13, 4, 8, 19."></picture></a></p>
 
-## Selected work
-
-[![SatQueryAI • Satellite image analysis • View case study](assets/satqueryai.svg)](https://shantanudwivedi.dev/work/satqueryai)
-
-**What changed between two satellite images?** SatQueryAI highlights changed pixels and lets you ask questions about a single image in plain English.
-
-[Source code](https://github.com/shantanudwivedi1/SatQueryAI) · [Case study](https://shantanudwivedi.dev/work/satqueryai)
-
-<details>
-<summary>How SatQueryAI chooses an analysis method</summary>
-
-The React and TypeScript interface sends images and questions to a Python API built with FastAPI. For a single optical image, Qwen3-VL-2B Thinking runs locally through Ollama in zero-shot mode. For paired optical images, change vector analysis measures how much each pixel changed, and Otsu’s method sets a threshold for the change mask. Optical and radar (SAR) pairs follow a separate analysis path.
-
-</details>
-
-[![ConnectX • Real-time video meetings • View case study](assets/connectx.svg)](https://shantanudwivedi.dev/work/connectx)
-
-**Who gets into a video call, and how do they connect?** ConnectX lets hosts admit people from a waiting room. Participants can share a screen and chat during the call.
-
-[Source code](https://github.com/shantanudwivedi1/ConnectX) · [Case study](https://shantanudwivedi.dev/work/connectx)
-
-<details>
-<summary>How ConnectX handles a meeting</summary>
-
-Socket.IO carries signaling messages between browsers and keeps the React interface in sync with the room. WebRTC carries audio and video directly between participants. Node.js and Express handle the API, with MongoDB for user and meeting records.
-
-</details>
-
-## Background
-
-- **Web Development Intern** at Comity Technologies · June–July 2026
-- **MCA** at KIET Group of Institutions · Expected 2027
-- **B.Sc.** in Mathematics and Statistics
-
-<details>
-<summary>Languages, frameworks and tools</summary>
-
-- **Core** &nbsp; `Java` `OOP` `Data structures and algorithms`
-- **Frontend** &nbsp; `React` `Next.js` `TypeScript` `JavaScript` `Tailwind CSS`
-- **Backend** &nbsp; `Node.js` `Express` `Python` `FastAPI` `REST`
-- **Data** &nbsp; `MongoDB` `MySQL` `SQLite`
-- **Tools** &nbsp; `Git` `GitHub` `Vercel` `Ollama`
-
-</details>
+[shantanudwivedi.dev](https://shantanudwivedi.dev) · [LinkedIn](https://www.linkedin.com/in/shantanu-dwivedi-59b6721b7/)
