@@ -5,7 +5,7 @@
     <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="assets/hero-mobile-static.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-static.svg">
     <source media="(max-width: 1011px)" srcset="assets/hero-mobile.svg">
-    <img src="assets/hero.svg" alt="Shantanu Dwivedi. Software Developer. Full Stack &amp; AI-powered applications. MCA student, class of 2027. Pixel art of a satellite scanning a turning Earth.">
+    <img src="assets/hero.svg" alt="Shantanu Dwivedi. Software Developer. Full Stack &amp; AI-powered applications. MCA student, class of 2027. I build full-stack applications, reliable APIs and AI-powered tools. Pixel art of a developer typing code at a desk.">
   </picture>
 </p>
 

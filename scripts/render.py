@@ -106,115 +106,127 @@ def save(name, svg):
 MOTION_OFF = "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 # ---------------------------------------------------------------- hero
-LAND = [  # coarse hand-drawn (longitude, latitude) outlines, enough for a 64-pixel-wide world
-    [(-168, 66), (-140, 70), (-95, 72), (-80, 63), (-65, 58), (-55, 50), (-70, 43), (-81, 30), (-84, 29), (-97, 27), (-95, 17), (-83, 9), (-90, 14), (-106, 21), (-117, 32), (-125, 45), (-135, 58), (-160, 57)],
-    [(-55, 60), (-30, 68), (-18, 78), (-40, 83), (-65, 78)],
-    [(-79, 9), (-60, 9), (-35, -6), (-40, -22), (-55, -35), (-68, -54), (-75, -48), (-71, -20), (-81, -5)],
-    [(-17, 15), (-8, 35), (10, 37), (32, 31), (43, 12), (51, 12), (40, -8), (34, -26), (19, -35), (12, -16), (9, 4), (-8, 5)],
-    [(-10, 37), (-9, 43), (0, 48), (8, 55), (6, 61), (20, 71), (45, 68), (75, 73), (110, 76), (145, 72), (178, 69), (162, 60), (142, 58), (135, 45), (122, 38), (121, 28), (109, 20), (106, 10), (102, 3), (98, 12), (92, 22), (86, 20), (80, 11), (77, 8), (73, 18), (67, 25), (57, 26), (59, 22), (45, 13), (35, 29), (36, 36), (27, 37), (22, 38), (14, 45), (5, 43), (-2, 37)],
-    [(96, 5), (105, -6), (118, -9), (150, -9), (140, -2), (119, 5), (110, 3)],
-    [(114, -22), (131, -12), (142, -11), (153, -27), (147, -38), (130, -32), (115, -34)],
-    [(130, 32), (142, 45), (141, 36)], [(-8, 52), (-3, 58), (2, 52)], [(44, -24), (50, -15), (47, -25)], [(167, -46), (178, -37), (174, -42)],
+def block(c, r, w, h):
+    """Every (column, row) in a rectangle."""
+    return [(x, y) for y in range(r, r + h) for x in range(c, c + w)]
+
+
+# One row per line of code: (indent, [(length, colour)]). Abstract blocks, not real source.
+CODE = [
+    (0, [(4, "k"), (6, "n")]),
+    (2, [(3, "k"), (5, "t"), (4, "s")]),
+    (2, [(6, "n"), (3, "t")]),
+    (4, [(4, "s"), (7, "t")]),
+    (4, [(3, "k"), (5, "n")]),
+    (2, [(5, "t"), (3, "s"), (4, "n")]),
+    (0, [(2, "t")]),
 ]
-MAP_W, DISC = 64, 26  # world width and globe diameter, in pixels
+TYPED = [(3, "k"), (5, "n"), (4, "s")]  # the line being typed
 
 
-def is_land(lon, lat):
-    hit = False
-    for poly in LAND:
-        inside, j = False, len(poly) - 1
-        for i in range(len(poly)):
-            (x1, y1), (x2, y2) = poly[i], poly[j]
-            if (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1:
-                inside = not inside
-            j = i
-        hit |= inside
-    return hit
+def workstation(px, moving):
+    """A developer typing at a desk, on a 60 x 50 pixel grid."""
+    ink = {"k": "#7ddc92", "n": "#e9f0ec", "t": "#4fb56a", "s": "#8fa89a"}
+    skin, skin_lit, skin_dim = "#9db8a8", "#c6dccf", "#78937f"
+    hair, hair_lit = "#3a4f45", "#55705f"
+    hood, hood_dim, sleeve, sleeve_lit = "#26683d", "#1c4d2e", "#3b9455", "#4fb56a"
+    screen = "#121c18"
 
+    glow = 'class="glow"'
 
-def globe(px, moving):
-    """A pixel Earth. The map scrolls one pixel at a time under fixed shading."""
-    home_col, home_row = round((77.4 + 180) / 360 * MAP_W), round((90 - 28.7) / 180 * DISC)
-    first = home_col - DISC // 2
-    tones = {k: [] for k in ("sea", "a", "b", "c")}
-    for col in range(MAP_W + DISC if moving else DISC):
-        for row in range(DISC):
-            lon = ((first + col) % MAP_W + .5) / MAP_W * 360 - 180
-            lat = 90 - (row + .5) / DISC * 180
-            if lat < -68 or (is_land(lon, lat)):
-                n = (((first + col) % MAP_W) * 7 + row * 13 + (((first + col) % MAP_W) * row) % 5) % 7
-                tones["c" if abs(lat) > 62 else "b" if n < 3 else "a"].append((col, row))
-            else:
-                tones["sea"].append((col, row))
-    s = px - 1
-    land = pixels(tones["sea"], px, s, "#1a2a24") + pixels(tones["a"], px, s, "#3f9d5a") + \
-        pixels(tones["b"], px, s, "#58bd72") + pixels(tones["c"], px, s, "#a9d9b5")
-    pins = [(DISC // 2, home_row)] + ([(DISC // 2 + MAP_W, home_row)] if moving else [])
-    land += pixels(pins, px, s, "#ffffff", extra='class="pin"')
-    c, mask, shade = DISC / 2, "", {1: [], 2: [], 3: [], 4: []}
-    for row in range(DISC):
-        cols = [x for x in range(DISC) if math.hypot(x + .5 - c, row + .5 - c) <= c]
-        mask += f"M{cols[0] * px} {row * px}h{len(cols) * px}v{px}h-{len(cols) * px}z"
-        for x in cols:
-            nx, ny = (x + .5 - c) / c, (row + .5 - c) / c
-            light = nx * .5 - ny * .45 + math.sqrt(max(0, 1 - nx * nx - ny * ny)) * .74
-            light += .05 if (x + row) % 2 else -.05  # dithered edge between bands
-            level = 0 if light > .72 else 1 if light > .5 else 2 if light > .28 else 3 if light > .05 else 4
-            if level:
-                shade[level].append((x, row))
-    shadow = "".join(pixels(v, px, px, BG, extra=f'opacity="{o}"') for v, o in zip(shade.values(), (.2, .44, .66, .84)))
-    return f'<clipPath id="disc"><path d="{mask}"/></clipPath><g clip-path="url(#disc)"><g class="spin">{land}</g>{shadow}</g>'
+    def put(cells, fill, extra=""):
+        return pixels(cells, px, px - .5, fill, extra=extra)
 
+    out = put(block(1, 49, 58, 1), LINE)
+    # Chair, behind the figure.
+    out += put(block(4, 21, 3, 17), "#33413b") + put(block(4, 21, 1, 17), "#465850")
+    out += put(block(5, 39, 17, 2), "#465850") + put(block(12, 41, 2, 5), "#33413b")
+    out += put(block(6, 46, 14, 1), "#465850") + put([(6, 47), (7, 47), (12, 47), (13, 47), (18, 47), (19, 47)], "#5d6f66")
+    # Legs and shoes.
+    out += put(block(9, 35, 18, 4), "#2b3833") + put(block(23, 39, 4, 8), "#2b3833") + put(block(26, 37, 1, 10), "#3d4e47")
+    out += put(block(23, 47, 7, 1), "#e9f0ec") + put(block(23, 48, 8, 1), "#93a39a")
+    # Torso, with the hood resting behind the neck.
+    body = block(10, 20, 8, 1) + block(9, 21, 10, 1) + block(8, 22, 12, 13) + block(9, 35, 11, 2)
+    out += put(body, hood) + put(block(8, 22, 2, 13) + block(9, 35, 2, 2) + block(9, 20, 5, 2), hood_dim) + put(block(19, 23, 1, 12), sleeve)
+    # Head in profile.
+    out += put(block(14, 17, 4, 3), skin_dim)
+    out += put(block(13, 8, 9, 8) + block(15, 16, 6, 1) + [(22, 12), (22, 13)], skin)
+    out += put(block(21, 9, 1, 6), skin_lit, glow) + put([(22, 12), (22, 13)], skin_lit)
+    out += put([(20, 11)], "#17201c") + put([(19, 9), (20, 9)], hair) + put([(20, 14), (21, 14)] + block(15, 16, 5, 1), skin_dim)
+    out += put(block(13, 5, 7, 1) + block(12, 6, 10, 2) + block(11, 8, 9, 1) + [(20, 8), (22, 7)] + block(11, 9, 5, 5) + block(12, 14, 3, 3), hair)
+    out += put(block(14, 5, 5, 1) + block(17, 6, 4, 1) + [(20, 7), (21, 7)], hair_lit)
+    # Headphones.
+    out += put(block(14, 4, 4, 1) + [(13, 5), (14, 5), (17, 5), (18, 5)] + block(15, 6, 1, 4), "#93a39a")
+    out += put(block(14, 10, 4, 5), RAMP[3]) + put(block(15, 11, 2, 3), RAMP[4])
 
-SATELLITE = ["ppp..b..ppp", "pqp.bwb.pqp", "ppplbwblppp", "pqp.bwb.pqp", "ppp..b..ppp", ".....g....."]
+    # Monitor, with a deeper lower bezel and a power light.
+    frame, glass = block(33, 7, 26, 23), block(34, 8, 24, 20)
+    out += put(block(45, 30, 3, 5), "#465850") + put(block(41, 35, 11, 1), "#5d6f66")
+    out += put(frame, "#5d6f66") + put(glass, screen) + f'<g opacity=".28">{put(glass, "#1f5232", glow)}</g>' + put([(56, 28)], RAMP[4])
+    left, line0 = 38, 10
+    out += put([(35, line0 + i * 2) for i in range(len(CODE) + 1)], "#3a4a43")  # line numbers
+    for i, (indent, parts) in enumerate(CODE):
+        col = left + indent
+        for length, tone in parts:
+            out += put(block(col, line0 + i * 2, length, 1), ink[tone])
+            col += length + 1
+    row, col, line = line0 + len(CODE) * 2, left, ""
+    for length, tone in TYPED:
+        line += put(block(col, row, length, 1), ink[tone])
+        col += length + 1
+    caret = rect(col * px, (row - .3) * px, px - 1, 1.6 * px, TEXT, 0, 'class="caret"')
+    if moving:  # a clip slides right with the caret while the line itself stays put
+        out += f'<clipPath id="line"><rect x="{left * px}" y="{row * px}" width="{(col - left) * px}" height="{px}"/></clipPath>'
+        out += f'<g class="type"><g clip-path="url(#line)"><g class="hold">{line}</g></g>{caret}</g>'
+    else:
+        out += line + caret
 
-
-def satellite(px):
-    ink = {"p": "#2f8149", "q": "#4fb56a", "b": "#b9c7bf", "w": "#e9f0ec", "l": "#7d8c84", "g": "#96edaa"}
-    return "".join(pixels([(c, r) for r, row in enumerate(SATELLITE) for c, v in enumerate(row) if v == k], px, px - .6, f) for k, f in ink.items())
-
-
-def art(px, moving):
-    """Satellite over Earth, origin at the globe's top-left. About 36 x 30 pixels."""
-    stars = [(-3, 3), (1, -2), (-4, 17), (30, 14), (33, 22), (27, 27), (9, -3), (0, 26)]
-    out = pixels(stars[::2], px, px - 4, "#3a4a43") + pixels(stars[1::2], px, px - 4, "#5d6f66", extra='class="star"')
-    out += globe(px, moving)
-    # Beam: from the satellite's sensor to the pin over Ghaziabad (globe column 13, row 9).
-    sat_x, sat_y = 22, -2
-    x0, y0, x1, y1 = sat_x + 3.2, sat_y + 4.2, 13.6, 9
-    for i in range(6):
-        t = (i + .5) / 6
-        out += rect((x0 + (x1 - x0) * t) * px, (y0 + (y1 - y0) * t) * px, px - 3, px - 3, RAMP[4], 0, f'class="beam" style="animation-delay:{i * .25:g}s"' if moving else "")
-    return out + f'<g class="sat"><g transform="translate({sat_x * px} {sat_y * px})">{satellite(px * .62)}</g></g>'
+    # Desk, keyboard and mug.
+    out += put(block(22, 36, 37, 1), "#93a39a") + put(block(22, 37, 37, 1), "#465850") + put(block(55, 38, 2, 11), "#33413b")
+    out += put(block(54, 32, 3, 4), RAMP[2]) + put([(57, 33), (57, 34)], RAMP[2]) + put(block(54, 32, 3, 1), RAMP[3])
+    out += put(block(26, 35, 13, 1), "#5d6f66") + put([(c, 34) for c in range(27, 38)], "#33413b")
+    for i, c in enumerate((28, 33, 30, 35)):
+        out += put([(c, 34)], RAMP[4], f'class="key k{i}"')
+    # Arms last: the far hand, then the near sleeve, forearm and hand.
+    out += f'<g class="far">{put(block(31, 32, 4, 1) + [(34, 33)], skin_dim)}</g>' + put(block(20, 30, 11, 2), hood_dim)
+    out += put(block(13, 22, 5, 3) + block(13, 25, 5, 3) + block(14, 28, 5, 3) + block(15, 31, 12, 3), sleeve)
+    out += put(block(17, 23, 1, 5) + block(18, 28, 1, 3) + block(19, 31, 7, 1), sleeve_lit) + put(block(26, 31, 1, 3), hood_dim)
+    out += f'<g class="near">{put(block(27, 31, 3, 2) + block(29, 32, 2, 1), skin)}{put([(28, 33), (30, 33)], skin)}{put(block(27, 31, 3, 1), skin_lit)}</g>'
+    return out
 
 
 def hero(mobile, moving):
-    w, h, px = (M, 532, 8) if mobile else (W, 306, 8)
+    w, h, px = (M, 532, 5) if mobile else (W, 306, 5)
     bar = f'<path d="M1 34h{w - 2}" stroke="{LINE}"/>' + pixels([(0, 0)], 1, 8, RAMP[2], 20, 13) + pixels([(0, 0)], 1, 8, RAMP[3], 34, 13) + pixels([(0, 0)], 1, 8, RAMP[4], 48, 13)
     bar += text(70, 22, "shantanu@github: ~", 12, MUTED)
     if not mobile:
         bar += text(w - 20, 22, "Ghaziabad, India", 12, MUTED, anchor="end")
     x, y = (24, 326) if mobile else (374, 88)
     size = 31 if mobile else 40
-    body = bar + f'<g transform="translate({66 if mobile else 58} {76 if mobile else 72})">{art(px, moving)}</g>'
+    body = bar + f'<g transform="translate({45 if mobile else 38} 42)">{workstation(px, moving)}</g>'
     body += text(x, y, "$", 13, GREEN, 700) + text(x + 16, y, "whoami", 13, MUTED)
     body += text(x, y + (40 if mobile else 48), "Shantanu Dwivedi", size, TEXT, 700)
     body += text(x, y + (68 if mobile else 82), "Software Developer", 17, GREEN, 700)
     body += text(x, y + (92 if mobile else 106), "Full Stack & AI-powered applications", 14 if mobile else 15, TEXT)
-    intro = ["MCA student, class of 2027. I build web apps,", "real-time systems and tools that read", "satellite imagery."] if mobile else \
-        ["MCA student, class of 2027. I build web apps,", "real-time systems and tools that read satellite imagery."]
+    intro = ["MCA student, class of 2027. I build", "full-stack applications, reliable APIs", "and AI-powered tools."] if mobile else \
+        ["MCA student, class of 2027. I build full-stack", "applications, reliable APIs and AI-powered tools."]
     for i, line in enumerate(intro):
         body += text(x, y + (122 if mobile else 138) + i * 20, line, 13, MUTED)
-    cy = y + (182 if mobile else 188)
+    cy = y + (190 if mobile else 188)
     body += text(x, cy, "$", 13, GREEN, 700) + rect(x + 16, cy - 11, 8, 14, GREEN, 0, 'class="cursor"')
     style = ""
     if moving:
-        style = (f".spin{{animation:spin 128s steps({MAP_W}) infinite}}@keyframes spin{{to{{transform:translateX(-{MAP_W * px}px)}}}}"
-                 ".beam{animation:beam 3s linear infinite}@keyframes beam{0%,100%{opacity:.2}30%{opacity:1}60%{opacity:.2}}"
-                 f".sat{{animation:sat 12s steps(3) infinite alternate}}@keyframes sat{{to{{transform:translate(3px,6px)}}}}"
-                 ".star{animation:star 6s ease-in-out infinite}@keyframes star{50%{opacity:.35}}"
-                 ".cursor{animation:blink 1.4s steps(1) infinite}@keyframes blink{50%{opacity:0}}" + MOTION_OFF)
-    return panel(w, h, "Shantanu Dwivedi, Software Developer", "Pixel illustration of a satellite scanning a slowly turning Earth, beside a short introduction.", body, style)
+        cols = sum(n + 1 for n, _ in TYPED)
+        style = (  # every cycle divides 6 s, so the whole scene loops cleanly
+            f".type{{animation:type 6s steps({cols}) infinite}}@keyframes type{{0%{{transform:translateX(-{cols * px}px)}}70%,100%{{transform:none}}}}"
+            f".hold{{animation:hold 6s steps({cols}) infinite}}@keyframes hold{{0%{{transform:translateX({cols * px}px)}}70%,100%{{transform:none}}}}"
+            ".near{animation:near 1.5s steps(1) infinite}@keyframes near{0%,40%,80%{transform:none}20%,60%{transform:translateY(-3px)}}"
+            ".far{animation:far 1.5s steps(1) infinite}@keyframes far{0%,40%,80%{transform:translateY(-3px)}20%,60%{transform:none}}"
+            ".key{animation:key 1.5s steps(1) infinite}@keyframes key{0%{opacity:1}20%,100%{opacity:0}}"
+            ".k1{animation-delay:-1.2s}.k2{animation-delay:-.9s}.k3{animation-delay:-.6s}"
+            ".glow{animation:glow 6s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}"
+            ".caret,.cursor{animation:blink 1.5s steps(1) infinite}@keyframes blink{50%{opacity:0}}" + MOTION_OFF)
+    return panel(w, h, "Shantanu Dwivedi, Software Developer", "Pixel illustration of a developer typing at a desk, with code on the monitor, beside a short introduction.", body, style)
 
 
 # ---------------------------------------------------------------- about
@@ -498,7 +510,7 @@ def readme():
     link = lambda href, name, alt: f'<a href="{href}"><img src="assets/link-{name}.svg" alt="{alt}"></a>'
     parts = [
         "<!-- Generated by scripts/render.py. Edit the script, not this file. -->",
-        picture("hero", "Shantanu Dwivedi. Software Developer. Full Stack & AI-powered applications. MCA student, class of 2027. Pixel art of a satellite scanning a turning Earth.", True),
+        picture("hero", "Shantanu Dwivedi. Software Developer. Full Stack & AI-powered applications. MCA student, class of 2027. I build full-stack applications, reliable APIs and AI-powered tools. Pixel art of a developer typing code at a desk.", True),
         '<p align="center">\n  ' + "\n  ".join([link(SITE, "website", "Website: shantanudwivedi.dev"), link(GITHUB, "github", "GitHub: shantanudwivedi1"), link(LINKEDIN, "linkedin", "LinkedIn: Shantanu Dwivedi")]) + "\n</p>",
         picture("about", "About, as a Git log. " + "; ".join(f"{a}: {b}, {c}" for a, b, c, _ in LOG) + "."),
         picture("stats", "GitHub stats. " + "; ".join(f"{n:,} {a} ({b})" for n, a, b in stat_items()) + "."),
