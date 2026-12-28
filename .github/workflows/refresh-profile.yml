@@ -1,0 +1,52 @@
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # daily, 02:17 UTC (07:47 in India)
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'shantanudwivedi1/shantanudwivedi1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # commits the refreshed files to this repository only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Any failure here stops the job, so the last good README stays live.
+      - name: Fetch public data
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # built-in, short-lived; raises the API rate limit
+        run: python3 scripts/fetch_data.py
+
+      - name: Draw and check
+        run: |
+          python3 scripts/render.py
+          python3 scripts/check.py
+
+      - name: Commit if something changed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git add README.md assets data/profile.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh profile data"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $auth" push origin "HEAD:$BRANCH"
