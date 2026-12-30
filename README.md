@@ -25,7 +25,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 1011px)" srcset="assets/stats-mobile.svg">
-    <img src="assets/stats.svg" alt="GitHub stats. 93 contributions (last 12 months); 19 active days (last 12 months); 91 commits (all-time public); 2 pull requests (all-time public); 15 public repos (today); 6 stars earned (on my repos).">
+    <img src="assets/stats.svg" alt="GitHub stats. 95 contributions (last 12 months); 21 active days (last 12 months); 92 commits (all-time public); 2 pull requests (all-time public); 15 public repos (today); 16 stars earned (on my repos).">
   </picture>
 </p>
 
@@ -34,14 +34,14 @@
     <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="assets/calendar-mobile-static.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/calendar-static.svg">
     <source media="(max-width: 1011px)" srcset="assets/calendar-mobile.svg">
-    <img src="assets/calendar.svg" alt="Contribution calendar. 93 contributions in the last 12 months. Current streak 5 days (Dec 24 – 28, 2026). Longest streak 5 days (Dec 24 – 28, 2026).">
+    <img src="assets/calendar.svg" alt="Contribution calendar. 95 contributions in the last 12 months. Current streak 7 days (Dec 24 – 30, 2026). Longest streak 7 days (Dec 24 – 30, 2026).">
   </picture>
 </p>
 
 <p align="center">
   <picture>
     <source media="(max-width: 1011px)" srcset="assets/rhythm-mobile.svg">
-    <img src="assets/rhythm.svg" alt="Contributions per month: Jan 3, Feb 4, Mar 0, Apr 0, May 0, Jun 0, Jul 0, Aug 8, Sep 3, Oct 3, Nov 21, Dec 51. Weekly totals for the last 12 weeks are charted beside it.">
+    <img src="assets/rhythm.svg" alt="Contributions per month: Jan 3, Feb 4, Mar 0, Apr 0, May 0, Jun 0, Jul 0, Aug 8, Sep 3, Oct 3, Nov 21, Dec 53. Weekly totals for the last 12 weeks are charted beside it.">
   </picture>
 </p>
 
@@ -63,10 +63,10 @@
 <summary>Text version and how the numbers are counted</summary>
 <br>
 <ul>
-<li><b>Contributions:</b> 93 in the last 12 months on 19 days, read from my public GitHub calendar.</li>
-<li><b>Streaks:</b> current 5 days (Dec 24 – 28, 2026); longest 5 days (Dec 24 – 28, 2026) since the account opened. A day with no contribution yet does not end the current streak until it is over.</li>
-<li><b>By month:</b> Jan 3, Feb 4, Mar 0, Apr 0, May 0, Jun 0, Jul 0, Aug 8, Sep 3, Oct 3, Nov 21, Dec 51.</li>
-<li><b>Commits, pull requests, issues:</b> 91, 2 and 1. Everything GitHub search finds under my account in public repositories, all time.</li>
+<li><b>Contributions:</b> 95 in the last 12 months on 21 days, read from my public GitHub calendar.</li>
+<li><b>Streaks:</b> current 7 days (Dec 24 – 30, 2026); longest 7 days (Dec 24 – 30, 2026) since the account opened. A day with no contribution yet does not end the current streak until it is over.</li>
+<li><b>By month:</b> Jan 3, Feb 4, Mar 0, Apr 0, May 0, Jun 0, Jul 0, Aug 8, Sep 3, Oct 3, Nov 21, Dec 53.</li>
+<li><b>Commits, pull requests, issues:</b> 92, 2 and 1. Everything GitHub search finds under my account in public repositories, all time.</li>
 <li><b>Languages:</b> Python 42.1%, JavaScript 22.1%, HTML 13.6%, TypeScript 11.6%, CSS 10.6%. Share of bytes across 12 public repositories with code, without forks or this profile repository. It measures code size, not skill.</li>
 <li><b>Languages:</b> TypeScript, JavaScript, Python, Java, SQL, HTML5, CSS3. Also Java for data structures and algorithms.</li>
 <li><b>Frontend:</b> React, Next.js, Tailwind, Vite. Also React Router · shadcn/ui · Axios.</li>
@@ -78,4 +78,4 @@
 </ul>
 </details>
 
-<p align="center"><sub>Real public data, refreshed daily. Last update: Dec 29, 2026.</sub></p>
+<p align="center"><sub>Real public data, refreshed daily. Last update: Dec 30, 2026.</sub></p>
