@@ -78,4 +78,4 @@
 </ul>
 </details>
 
-<p align="center"><sub>Real public data, refreshed daily. Last update: Dec 30, 2026.</sub></p>
+<p align="center"><sub>Real public data, refreshed daily. Last update: Dec 31, 2026.</sub></p>
